@@ -39,6 +39,7 @@ export const projects: Project[] = [
     page: '/projects/pose/',
     links: [
       { label: 'arXiv', href: 'https://arxiv.org/abs/2609.19460' },
+      { label: 'Video', href: 'https://www.youtube.com/watch?v=1NR4InKZl2I' },
       { label: 'Code (partial release)', href: 'https://github.com/Shawn207/POSE' },
     ],
   },
