@@ -28,6 +28,7 @@ export const publications: Publication[] = [
     links: [
       { label: 'Project page', href: '/projects/pose/' },
       { label: 'arXiv', href: 'https://arxiv.org/abs/2609.19460' },
+      { label: 'Code (partial release)', href: 'https://github.com/Shawn207/POSE' },
       { label: 'Video', href: 'https://www.youtube.com/watch?v=1NR4InKZl2I' },
     ],
   },

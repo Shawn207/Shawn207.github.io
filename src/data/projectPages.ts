@@ -107,7 +107,7 @@ const pose: ProjectPage = {
     { label: 'arXiv', href: 'https://arxiv.org/abs/2609.19460' },
     { label: 'Video', href: 'https://www.youtube.com/watch?v=1NR4InKZl2I' },
     { label: 'BibTeX', href: '#bibtex' },
-    { label: 'Code (planned)' },
+    { label: 'Code (partial release)', href: 'https://github.com/Shawn207/POSE' },
   ],
   hero: [
     {

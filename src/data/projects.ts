@@ -37,7 +37,10 @@ export const projects: Project[] = [
       alt: 'Real-world machine-shop run of POSE: a top-down map with detected machines and the robot path, a third-person view of the Spot tilting its body toward a machine, and the first-person panoramic view.',
     },
     page: '/projects/pose/',
-    links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2609.19460' }],
+    links: [
+      { label: 'arXiv', href: 'https://arxiv.org/abs/2609.19460' },
+      { label: 'Code (partial release)', href: 'https://github.com/Shawn207/POSE' },
+    ],
   },
   {
     id: 'inspection',

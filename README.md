@@ -31,7 +31,7 @@ Other files:
 - `public/Xiaoyang_Zhan_CV.pdf` is the file behind the CV page. Replace it with the same file name. This copy has no phone number.
 - `public/docs/SEDEM_IROS2026_slides.pdf` is the SEDEM slide deck linked from "Recent" and the SEDEM page.
 - To remove the "Looking for internships" line, set `seeking` to `''` in `site.ts`.
-- To add a link button, add `{ label: 'Code', href: 'https://…' }` to a `links` list. A button without `href` is shown as a dashed, inactive tag, which is how "Code (planned)" appears.
+- To add a link button, add `{ label: 'Code', href: 'https://…' }` to a `links` list. A button without `href` is shown as a dashed, inactive tag, which is how a link that is not available yet appears.
 
 ### Add a GIF-style preview to a project tile
 
@@ -86,7 +86,7 @@ If the repository has a different name, the site will live under a sub-path. In 
 - [ ] Open the site on your phone and in both light and dark mode (the half-filled circle in the top right switches the theme).
 - [ ] Open each project page and press play on its videos once.
 - [ ] Check the author lists and venues in `publications.ts`.
-- [ ] When code for POSE is released, give the "Code (planned)" button on the POSE page in `projectPages.ts` an `href`.
+- [ ] When the rest of the POSE code is released, change the "Code (partial release)" buttons to "Code" in `projectPages.ts`, `projects.ts`, and `publications.ts`.
 - [ ] Paste the link into a chat app to check the preview image (`public/og.png`).
 
 ## Notes
