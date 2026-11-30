@@ -7,6 +7,7 @@ import { hardwareIntro, hardwareLinks, platforms, sensorKit, visuals } from '../
 import { news } from '../data/news';
 import { projects } from '../data/projects';
 import { publications } from '../data/publications';
+import { robotLearning, robotLearningIntro } from '../data/robotLearning';
 import { site } from '../data/site';
 import { rich } from '../lib/rich';
 import { url } from '../lib/url';
@@ -111,6 +112,23 @@ const profiles = [
     <div class="rail"><h2 id="projects-h">Project Highlights</h2></div>
     <div class="projects">
       {projects.map((project, i) => <ProjectTile project={project} feature={i === 0} />)}
+    </div>
+  </section>
+
+  <section class="wrap section split" id="robot-learning" aria-labelledby="robot-learning-h">
+    <div class="rail"><h2 id="robot-learning-h">Robot Learning</h2></div>
+    <div class="robot-learning">
+      <p class="lede" set:html={rich(robotLearningIntro)} />
+      <ul class="rows rows-wide">
+        {
+          robotLearning.map((r) => (
+            <li>
+              <span class="label">{r.label}</span>
+              <p set:html={rich(r.text)} />
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 

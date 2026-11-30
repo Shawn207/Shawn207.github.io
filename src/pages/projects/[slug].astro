@@ -58,12 +58,16 @@ const single = page.authors && page.authors.length > 0;
     <LinkChips links={page.links} />
   </div>
 
-  <div class="wrap page-media">
-    <div class:list={['hero-clips', `n${page.hero.length}`]}>
-      {page.hero.map((clip) => <ClipView clip={clip} />)}
-    </div>
-    {page.teaser?.src && <div class="teaser"><FigureView figure={page.teaser} /></div>}
-  </div>
+  {
+    (page.hero.length > 0 || page.teaser?.src) && (
+      <div class="wrap page-media">
+        <div class:list={['hero-clips', `n${page.hero.length}`]}>
+          {page.hero.map((clip) => <ClipView clip={clip} />)}
+        </div>
+        {page.teaser?.src && <div class="teaser"><FigureView figure={page.teaser} /></div>}
+      </div>
+    )
+  }
 
   {
     page.sections.map((section) => {

@@ -298,6 +298,7 @@ a.chip:hover {
 
 .nav-links {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.25rem 1.6rem;
 }
 .nav-links a {
@@ -572,6 +573,13 @@ a.chip:hover {
   .project.feature {
     grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   }
+  /* A project without a video yet: the text takes the whole row. */
+  .project.no-media {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.project.no-media .project-body {
+  max-width: 46rem;
 }
 
 .project-title {

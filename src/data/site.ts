@@ -26,7 +26,7 @@ export const site = {
     'Before my Ph.D., I received my M.S. in Mechanical Engineering from Carnegie Mellon University in 2023. Prior to that, I earned my B.S. in Mechanical Engineering with a minor in Computer Science from the [University of Pittsburgh](https://www.pitt.edu/) in 2021, through its dual-degree program with [Sichuan University](https://en.scu.edu.cn/).',
   ],
   // Delete this line (set to '') once you are no longer looking.
-  seeking: 'Looking for 2027 internships in robotics, embodied AI, and autonomous driving.',
+  seeking: 'Looking for 2027 internships in robotics, embodied AI (robot learning and VLA models), and autonomous driving.',
 
   email: { user: 'xzhan2', domain: 'andrew.cmu.edu' },
   links: {
@@ -37,12 +37,12 @@ export const site = {
   cv: '/Xiaoyang_Zhan_CV.pdf',
 
   researchInterest:
-    'How robots decide where to look and where to go: decision-making and planning for single robots and multi-robot teams, active perception, and semantic mapping, validated on a Boston Dynamics Spot and custom UAVs. Lately I am connecting these with vision-language models for embodied AI.',
+    'How robots decide where to look and where to go: decision-making and planning for single robots and multi-robot teams, active perception, and semantic mapping, validated on a Boston Dynamics Spot and custom UAVs. Lately I am bringing vision-language models and vision-language-action (VLA) policies into this loop, for language-conditioned inspection on legged robots and lightweight navigation policies.',
 
   topics: [
     'Decision-making for robots and robot teams',
     'Active perception and semantic mapping',
-    'Vision-language models in the loop',
+    'Vision-language and VLA models in the loop',
   ],
 
   strengths: {
@@ -59,6 +59,10 @@ export const site = {
       {
         label: 'Planning and decision-making',
         text: 'Viewpoint sampling, hierarchical exploration, TSP (LKH), A*, roadmaps, recovery state machines, VLM-assisted decisions.',
+      },
+      {
+        label: 'Learning and VLMs',
+        text: 'Imitation learning and RL (behavior cloning, DAgger, policy gradient with GAE, DQN, PPO), VLMs in the decision loop, and VLA-style policies for inspection and navigation (ongoing).',
       },
       {
         label: 'Systems and deployment',

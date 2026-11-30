@@ -11,6 +11,7 @@ interface Props {
 }
 const { project, feature = false } = Astro.props;
 const tile = project.tile;
+const hasMedia = Boolean(tile?.video || tile?.gif || project.youtube);
 
 // Keep hyphenated words such as "air-ground" on one line.
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -20,8 +21,8 @@ const titleHtml = project.title
   .join(' ');
 ---
 
-<article class:list={['project', { feature }]} id={project.id}>
-  <div class="project-media">
+<article class:list={['project', { feature, 'no-media': !hasMedia }]} id={project.id}>
+  {hasMedia && <div class="project-media">
     {
       tile?.video ? (
         <div class="tile">
@@ -35,7 +36,7 @@ const titleHtml = project.title
         <VideoFacade id={project.youtube} title={project.title} decorative />
       ) : null
     }
-  </div>
+  </div>}
   <div class="project-body">
     <h3 class="project-title">
       <a href={url(project.page)} set:html={titleHtml} />

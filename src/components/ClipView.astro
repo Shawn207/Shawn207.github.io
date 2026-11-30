@@ -9,6 +9,8 @@ interface Props {
   clip: Clip;
 }
 const { clip } = Astro.props;
+// A video that is not 16:9 can set `aspect` (for example '1920 / 660') so the frame has no black bars.
+const frameStyle = clip.kind === 'video' && clip.aspect ? `aspect-ratio: ${clip.aspect}` : undefined;
 ---
 
 <figure class="clip">
@@ -16,11 +18,11 @@ const { clip } = Astro.props;
     clip.kind === 'youtube' ? (
       <VideoFacade id={clip.id} title={clip.title} />
     ) : clip.loop ? (
-      <div class="clip-frame">
+      <div class="clip-frame" style={frameStyle}>
         <LoopVideo src={clip.src} poster={clip.poster} label={clip.title} />
       </div>
     ) : (
-      <div class="clip-frame">
+      <div class="clip-frame" style={frameStyle}>
         <video
           src={url(clip.src)}
           poster={clip.poster ? url(clip.poster) : undefined}

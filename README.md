@@ -1,6 +1,6 @@
 # Xiaoyang Zhan: personal website
 
-A small static site built with [Astro](https://astro.build). It has a home page, a page for each project highlight (POSE, SEDEM, dynamic obstacle perception, air-ground exploration), and a CV page. There is no database, no CMS and no tracking.
+A small static site built with [Astro](https://astro.build). It has a home page, a page for each project highlight (POSE, the language-conditioned inspection policy, SEDEM, dynamic obstacle perception, air-ground exploration), and a CV page. There is no database, no CMS and no tracking.
 
 ## Run it on your computer
 
@@ -21,6 +21,7 @@ Almost everything you will change lives in `src/data/`:
 | `site.ts` | Name, headline, the intro paragraphs (links are written as `[label](https://…)`), the photo, the "looking for internships" line, research interest, strengths, education |
 | `projects.ts` | The tiles under "Project Highlights" on the home page (short loop, status, text, link buttons) |
 | `projectPages.ts` | The page behind each tile (`/projects/<id>/`): abstract, figures, tables, videos, BibTeX |
+| `robotLearning.ts` | The "Robot Learning" section: the 16-831 methods, one row each |
 | `hardware.ts` | The "Hardware" section: robots, sensors, and the sensor-fusion result |
 | `publications.ts` | The publication list (authors, venue, link buttons) |
 | `news.ts` | The "Recent" list. Keep it to the current year |

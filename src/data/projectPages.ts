@@ -23,6 +23,8 @@ export type Clip =
       controls?: boolean;
       /** Start silently on a loop, like a GIF. */
       loop?: boolean;
+      /** CSS aspect ratio of the frame, such as '1920 / 660'. Default 16 / 9. */
+      aspect?: string;
     };
 
 export type Table = { caption: string; head: string[]; rows: string[][]; highlight?: number; foot?: string };
@@ -601,8 +603,90 @@ const airGround: ProjectPage = {
   ],
 };
 
+/* ---------------------------------------------------------------------------------------------- */
+/* Language-conditioned inspection policy                                                          */
+/* ---------------------------------------------------------------------------------------------- */
+
+const inspection: ProjectPage = {
+  id: 'inspection',
+  metaTitle: 'Language-conditioned inspection policy for legged robots',
+  description:
+    'One learned policy that takes a language instruction and a pan-tilt-zoom camera view and decides where a legged robot should move and look next during factory inspection. Ongoing work.',
+  title: 'Language-conditioned inspection policy for legged robots',
+  meta: [`${CMU} Ongoing work.`],
+  links: [],
+  hero: [
+    {
+      kind: 'video',
+      src: '/media/inspection/rollouts.mp4',
+      poster: '/media/inspection/rollouts-poster.jpg',
+      title: 'Learned viewpoint policy rollouts in Isaac Sim',
+      caption:
+        'The learned policy in Isaac Sim, four rollouts selected for success. Left: the scene. Right: the Spot’s camera, with the dial box in red (the box comes from the simulator). The bar at the bottom shows the camera’s angle and distance to the dial and the policy’s next action.',
+      loop: true,
+      aspect: '1920 / 660',
+    },
+  ],
+  sections: [
+    {
+      kind: 'text',
+      heading: 'Overview',
+      paragraphs: [
+        'Inspection in a factory is not one task. Depending on the instruction, a legged robot may need to cover the surface of a machine, take a close-up of one part, or get a readable view of a gauge. Writing and tuning a separate pipeline for each of these does not scale.',
+        'This project builds a single vision-language-action (VLA) style policy for the inspection phase. Given a language instruction and the current view from a pan-tilt-zoom (PTZ) camera, it chooses the next mid-level move, such as stepping forward, sideways, or turning, to reach a good viewpoint for that instruction.',
+      ],
+    },
+    {
+      kind: 'list',
+      heading: 'Design',
+      items: [
+        'The PTZ camera is the main input. A map from the LiDAR, odometry, and a panoramic camera can be added as context.',
+        'Candidate viewpoints come from the geometric viewpoint module of [POSE](/projects/pose/). Locomotion stays with Spot’s own controller.',
+        'The policy only takes over near the target. The existing geometric exploration framework handles getting there.',
+        'When the robot reaches a viewpoint but the view is poor, the policy should notice and choose a new one.',
+        'It grew out of an earlier version in which a large vision-language model chose viewpoints for gauge inspection. Calling a large model for every decision was slow, so the goal is a smaller policy that runs on the robot.',
+      ],
+    },
+    {
+      kind: 'text',
+      heading: 'Geometric teacher',
+      paragraphs: [
+        'The first step is a teacher built from geometry. It uses where the gauge is and which way it faces, and picks a viewpoint from which the whole dial is visible and not too oblique. On the training grid in simulation, its labels reduce to a simple rule: orbit around the dial until the camera is within 10° of head-on, then move forward or back until the dial is at a readable distance, then stop.',
+      ],
+    },
+    {
+      kind: 'videos',
+      heading: 'Teacher demo',
+      clips: [
+        {
+          kind: 'video',
+          src: '/media/inspection/teacher.mp4',
+          poster: '/media/inspection/teacher-poster.jpg',
+          title: 'Geometric teacher on a cluttered factory scene',
+          caption:
+            'The geometric teacher choosing viewpoints in a cluttered factory scene in Isaac Sim. The views are captured, and the robot is teleported between viewpoints rather than walking.',
+        },
+      ],
+    },
+    {
+      kind: 'text',
+      heading: 'Learned policy',
+      paragraphs: [
+        'The student is a frozen DINOv2-small image encoder with a small trained action head, two layers with 64 hidden units. Its input is a square crop around the dial and the width of the dial in the image. It outputs one of five actions: orbit left or right by 10°, move forward or back by 0.3 m, or stop. It is trained by imitating the teacher on images rendered in Isaac Sim, and in the rollouts above the dial box comes from the simulator rather than a detector.',
+        'I am also training SmolVLA on the same task. Its results are not good yet.',
+      ],
+    },
+    {
+      kind: 'text',
+      heading: 'Status',
+      paragraphs: ['This is ongoing work. The results on this page are in simulation. It will get more figures, videos, and results as they come in.'],
+    },
+  ],
+};
+
 export const projectPages: Record<string, ProjectPage> = {
   pose,
+  inspection,
   sedem,
   dodt,
   'air-ground': airGround,

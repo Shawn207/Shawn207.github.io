@@ -39,6 +39,20 @@ export const projects: Project[] = [
     links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2609.19460' }],
   },
   {
+    id: 'inspection',
+    title: 'Language-conditioned inspection policy for legged robots',
+    status: 'Ongoing',
+    blurb:
+      'Factory inspection asks a legged robot for many different things: cover a surface, photograph a part, check a gauge. Instead of a separate pipeline for each, this work builds one learned policy that takes a language instruction and the view from a pan-tilt-zoom (PTZ) camera and decides where to move and look next. It grew out of using a vision-language model to choose viewpoints for gauge inspection on a Spot. Candidate viewpoints come from the geometric module of POSE, and locomotion stays with Spot’s own controller. So far, a small action head on frozen DINOv2 features, trained to imitate a geometric teacher, picks gauge-inspection viewpoints in simulation.',
+    tile: {
+      video: '/media/inspection/preview.mp4',
+      poster: '/media/inspection/preview.jpg',
+      alt: 'The camera view of a simulated Spot as the learned policy orbits it around a wall-mounted pressure gauge and then moves in. The dial is boxed in red.',
+    },
+    page: '/projects/inspection/',
+    links: [],
+  },
+  {
     id: 'sedem',
     title: 'SEDEM: semantic exploration and dense mapping',
     status: 'IEEE RA-L, 2025. Presented at IROS 2026',
