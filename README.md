@@ -1,6 +1,6 @@
 # Xiaoyang Zhan: personal website
 
-A small static site built with [Astro](https://astro.build). It has a home page, a page for each project highlight (POSE, the language-conditioned inspection policy, SEDEM, dynamic obstacle perception, air-ground exploration), and a CV page. There is no database, no CMS and no tracking.
+A small static site built with [Astro](https://astro.build). It has a home page, a page for each project highlight (POSE, the visual-language conditioned inspection policy, SEDEM, dynamic obstacle perception, air-ground exploration), and a CV page. There is no database, no CMS and no tracking.
 
 ## Run it on your computer
 

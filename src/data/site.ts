@@ -37,7 +37,7 @@ export const site = {
   cv: '/Xiaoyang_Zhan_CV.pdf',
 
   researchInterest:
-    'How robots decide where to look and where to go: decision-making and planning for single robots and multi-robot teams, active perception, and semantic mapping, validated on a Boston Dynamics Spot and custom UAVs. Lately I am bringing vision-language models and vision-language-action (VLA) policies into this loop, for language-conditioned inspection on legged robots and lightweight navigation policies.',
+    'How robots decide where to look and where to go: decision-making and planning for single robots and multi-robot teams, active perception, and semantic mapping, validated on a Boston Dynamics Spot and custom UAVs. Lately I am bringing vision-language models and vision-language-action (VLA) policies into this loop, for visual-language conditioned inspection on legged robots and lightweight navigation policies.',
 
   topics: [
     'Decision-making for robots and robot teams',

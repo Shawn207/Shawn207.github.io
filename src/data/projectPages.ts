@@ -604,15 +604,15 @@ const airGround: ProjectPage = {
 };
 
 /* ---------------------------------------------------------------------------------------------- */
-/* Language-conditioned inspection policy                                                          */
+/* Visual-language conditioned inspection policy                                                   */
 /* ---------------------------------------------------------------------------------------------- */
 
 const inspection: ProjectPage = {
   id: 'inspection',
-  metaTitle: 'Language-conditioned inspection policy for legged robots',
+  metaTitle: 'Visual-language conditioned inspection policy for legged robots',
   description:
     'One learned policy that takes a language instruction and a pan-tilt-zoom camera view and decides where a legged robot should move and look next during factory inspection. Ongoing work.',
-  title: 'Language-conditioned inspection policy for legged robots',
+  title: 'Visual-language conditioned inspection policy for legged robots',
   meta: [`${CMU} Ongoing work.`],
   links: [],
   hero: [

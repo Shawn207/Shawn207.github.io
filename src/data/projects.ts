@@ -41,7 +41,7 @@ export const projects: Project[] = [
   },
   {
     id: 'inspection',
-    title: 'Language-conditioned inspection policy for legged robots',
+    title: 'Visual-language conditioned inspection policy for legged robots',
     status: 'Ongoing',
     blurb:
       'Factory inspection asks a legged robot for many different things: cover a surface, photograph a part, check a gauge. Instead of a separate pipeline for each, this work builds one learned policy that takes a language instruction and the view from a pan-tilt-zoom (PTZ) camera and decides where to move and look next. It grew out of using a vision-language model to choose viewpoints for gauge inspection on a Spot. Candidate viewpoints come from the geometric module of POSE, and locomotion stays with Spot’s own controller. So far, a small action head on frozen DINOv2 features, trained to imitate a geometric teacher, picks gauge-inspection viewpoints in simulation.',
