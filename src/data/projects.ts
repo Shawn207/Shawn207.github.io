@@ -9,7 +9,8 @@
 
 export type Link = { label: string; href?: string };
 
-export type Tile = { video?: string; gif?: string; poster?: string; alt: string };
+/** `aspect` is the CSS aspect ratio of the tile (default 16 / 9), for a preview that is not 16:9. */
+export type Tile = { video?: string; gif?: string; poster?: string; alt: string; aspect?: string };
 
 export type Project = {
   id: string;
@@ -47,7 +48,8 @@ export const projects: Project[] = [
     tile: {
       video: '/media/inspection/preview.mp4',
       poster: '/media/inspection/preview.jpg',
-      alt: 'The camera view of a simulated Spot as the learned policy orbits it around a wall-mounted pressure gauge and then moves in. The dial is boxed in red.',
+      alt: 'A simulated Spot approaching a wall-mounted pressure gauge as the learned policy orbits around it and then moves in. Top: the scene in Isaac Sim. Bottom: the Spot’s camera view, with the dial boxed in red.',
+      aspect: '8 / 9',
     },
     page: '/projects/inspection/',
     links: [],

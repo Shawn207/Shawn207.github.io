@@ -673,7 +673,7 @@ const inspection: ProjectPage = {
       heading: 'Learned policy',
       paragraphs: [
         'The student is a frozen DINOv2-small image encoder with a small trained action head, two layers with 64 hidden units. Its input is a square crop around the dial and the width of the dial in the image. It outputs one of five actions: orbit left or right by 10°, move forward or back by 0.3 m, or stop. It is trained by imitating the teacher on images rendered in Isaac Sim, and in the rollouts above the dial box comes from the simulator rather than a detector.',
-        'I am also training SmolVLA on the same task. Its results are not good yet.',
+        'I am also training SmolVLA on the same task. Its results will be added here in the future.',
       ],
     },
     {

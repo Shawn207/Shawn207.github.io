@@ -12,6 +12,7 @@ interface Props {
 const { project, feature = false } = Astro.props;
 const tile = project.tile;
 const hasMedia = Boolean(tile?.video || tile?.gif || project.youtube);
+const tileStyle = tile?.aspect ? `aspect-ratio: ${tile.aspect}` : undefined;
 
 // Keep hyphenated words such as "air-ground" on one line.
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -25,11 +26,11 @@ const titleHtml = project.title
   {hasMedia && <div class="project-media">
     {
       tile?.video ? (
-        <div class="tile">
+        <div class="tile" style={tileStyle}>
           <LoopVideo src={tile.video} poster={tile.poster} label={tile.alt} />
         </div>
       ) : tile?.gif ? (
-        <div class="tile">
+        <div class="tile" style={tileStyle}>
           <img src={url(tile.gif)} alt={tile.alt} loading="lazy" decoding="async" />
         </div>
       ) : project.youtube ? (
