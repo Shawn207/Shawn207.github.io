@@ -401,7 +401,7 @@ const dodt: ProjectPage = {
     `${CMU} Two papers: IEEE RA-L 2024 and ICRA 2023. Both run onboard a small quadcopter.`,
   ],
   links: [
-    { label: 'Detector code', href: 'https://github.com/Shawn207/onboard_detector' },
+    { label: 'Detector code (original repo)', href: 'https://github.com/Zhefan-Xu/onboard_detector' },
     { label: 'Mapping code', href: 'https://github.com/Shawn207/map_manager_pub' },
     { label: 'BibTeX', href: '#bibtex' },
   ],
@@ -443,7 +443,7 @@ const dodt: ProjectPage = {
       links: [
         { label: 'Paper', href: 'https://ieeexplore.ieee.org/document/10323166' },
         { label: 'arXiv', href: 'https://arxiv.org/abs/2303.00132' },
-        { label: 'Code', href: 'https://github.com/Shawn207/onboard_detector' },
+        { label: 'Code (original repo)', href: 'https://github.com/Zhefan-Xu/onboard_detector' },
         { label: 'Video', href: 'https://youtu.be/9dKX3BRnxyw' },
       ],
       abstract: dodtRalAbstract,

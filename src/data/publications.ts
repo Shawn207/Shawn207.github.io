@@ -73,7 +73,7 @@ export const publications: Publication[] = [
       { label: 'Project page', href: '/projects/dodt/' },
       { label: 'Paper', href: 'https://ieeexplore.ieee.org/document/10323166' },
       { label: 'arXiv', href: 'https://arxiv.org/abs/2303.00132' },
-      { label: 'Code', href: 'https://github.com/Shawn207/onboard_detector' },
+      { label: 'Code (original repo)', href: 'https://github.com/Zhefan-Xu/onboard_detector' },
       { label: 'Video', href: 'https://youtu.be/9dKX3BRnxyw' },
     ],
   },

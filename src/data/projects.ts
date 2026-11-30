@@ -88,7 +88,7 @@ export const projects: Project[] = [
     // tile: { video: '/media/dodt/preview.mp4', poster: '/media/dodt/preview.jpg', alt: '...' },
     page: '/projects/dodt/',
     links: [
-      { label: 'Detector code', href: 'https://github.com/Shawn207/onboard_detector' },
+      { label: 'Detector code (original repo)', href: 'https://github.com/Zhefan-Xu/onboard_detector' },
       { label: 'Mapping code', href: 'https://github.com/Shawn207/map_manager_pub' },
     ],
   },
